@@ -1,0 +1,34 @@
+# ---------------------------------------------------------------
+# 301s for every pre-rebuild URL.
+#
+# Real server-side redirects, deliberately NOT astro.config redirects:
+# on a static build those emit meta-refresh stub pages, which are soft
+# redirects and consolidate link equity worse than a 301.
+#
+# Netlify has no suffix wildcard (/*.html does not work), so every old
+# path is enumerated. astro.config build.format must stay 'directory',
+# or Astro emits real /careers.html files that shadow these rules.
+# ---------------------------------------------------------------
+
+# Canonical host
+http://microptor.com/*    https://www.microptor.com/:splat   301!
+https://microptor.com/*   https://www.microptor.com/:splat   301!
+
+# Legacy .html -> extensionless
+/index.html        /                       301!
+/aboutus.html      /about                  301!
+/careers.html      /careers                301!
+/contactus.html    /contact                301!
+/apply.html        /apply                  301!
+/thanks.html       /thanks                 301!
+/heatviper.html    /heatviper              301!
+
+# legal.html held privacy and terms behind anchors; split into two pages
+/legal.html        /privacy                301!
+
+# Folded into /platforms as development-stage entries
+/hawkeye.html      /platforms#hawkeye      301!
+/skydrop.html      /platforms#skydrop      301!
+
+# Sitemap alias - anything holding the old URL still resolves
+/sitemap.xml       /sitemap-index.xml      301!

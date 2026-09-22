@@ -1,0 +1,25 @@
+---
+import Base from '~/layouts/Base.astro';
+import { company } from '~/config/company';
+---
+<Base
+  title="Thank You"
+  description="We received your message and will come back to you."
+  noindex
+>
+  <div class="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 md:py-32">
+    <h1 class="text-3xl font-bold sm:text-4xl">Thanks &mdash; we have it</h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-ink-2">
+      Your message has been received. We reply within {company.responseTimeDays} working days, and it
+      will come from a person rather than an autoresponder.
+    </p>
+    <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="/" class="rounded-md bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hi">
+        Back to home
+      </a>
+      <a href="/heatviper" class="rounded-md border border-line-strong px-6 py-3 font-semibold text-ink-hi transition-colors hover:border-accent">
+        Read about HeatViper
+      </a>
+    </div>
+  </div>
+</Base>

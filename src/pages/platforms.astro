@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import StatusTag from '~/components/ui/StatusTag.astro';
+import ContactCta from '~/components/ui/ContactCta.astro';
+import render from '~/assets/images/heatviper-render.png';
+---
+
+<Base
+  title="Platforms — One Aircraft in Service, Two in Development"
+  description="Microptor's aircraft: HeatViper thermal observation, in service. Hawkeye autonomous patrol and SkyDrop payload logistics, both still in development."
+  ogImage="/og/platforms.png"
+>
+  <PageHero
+    eyebrow="Platforms"
+    title="One aircraft in service, two in development"
+    lede="We separate what exists from what is planned, because the alternative is a buyer discovering the difference later."
+  >
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'Platforms', href: '/platforms' }]} />
+  </PageHero>
+
+  {/* ---------- HeatViper ---------- */}
+  <Section id="heatviper">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <figure>
+        <Image
+          src={render}
+          alt="HeatViper thermal observation aircraft, shown as a conceptual render."
+          widths={[480, 768]}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          class="w-full rounded-xl border border-line object-cover"
+        />
+        <figcaption class="mt-3 text-sm text-ink-3">Conceptual render &mdash; not the production airframe.</figcaption>
+      </figure>
+      <div>
+        <div class="mb-4"><StatusTag status="in-service" /></div>
+        <h2 class="text-3xl font-bold">HeatViper</h2>
+        <p class="label-mono mt-2">Thermal observation</p>
+        <p class="measure mt-5 text-ink-2">
+          Our current platform. A thermal-imaging aircraft for night and low-visibility observation:
+          industrial inspection, perimeter work and emergency response. It carries a sensor and
+          nothing else.
+        </p>
+        <p class="measure mt-4 text-ink-2">
+          The platform page sets out what it does, what it will not do, and the operating limits that
+          decide whether it suits your site.
+        </p>
+        <a href="/heatviper" class="mt-7 inline-block rounded-md bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hi">
+          See HeatViper
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  {/* ---------- In development ---------- */}
+  <Section tone="surface">
+    <h2 class="text-2xl font-bold sm:text-3xl">In development</h2>
+    <p class="measure mt-4 text-ink-2">
+      Neither of these is for sale. Neither carries a specification table, because nothing has been
+      measured that we would be willing to stand behind in a meeting. When that changes, the figures
+      will appear here with the method used to obtain them.
+    </p>
+
+    <div class="mt-12 space-y-10">
+      <article id="hawkeye" class="rounded-xl border border-line bg-canvas p-6 md:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="font-display text-2xl font-semibold text-ink-hi">Hawkeye</h3>
+            <p class="label-mono mt-2">Autonomous patrol</p>
+          </div>
+          <StatusTag status="in-development" />
+        </div>
+        <div class="measure mt-6 space-y-4 text-ink-2">
+          <p>
+            The intent is an aircraft that launches on a schedule or a trigger, flies a patrol
+            pattern without a pilot at the controls for each sortie, holds a detected subject in view,
+            and raises an alert to a control room.
+          </p>
+          <p>
+            It is an observation and alerting platform. It does not intervene, and it carries no
+            payload beyond its sensors.
+          </p>
+          <p class="text-ink-3">
+            No range, endurance, sensor or response-time figures are published for Hawkeye. The
+            previously advertised numbers were not backed by test data and have been removed.
+          </p>
+        </div>
+      </article>
+
+      <article id="skydrop" class="rounded-xl border border-line bg-canvas p-6 md:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="font-display text-2xl font-semibold text-ink-hi">SkyDrop</h3>
+            <p class="label-mono mt-2">Payload logistics</p>
+          </div>
+          <StatusTag status="in-development" />
+        </div>
+        <div class="measure mt-6 space-y-4 text-ink-2">
+          <p>
+            An unarmed logistics platform. The intent is to move supplies &mdash; spares, medical
+            consumables, samples &mdash; to places that are slow or unsafe to reach by road, and to
+            place them accurately.
+          </p>
+          <p>
+            To be unambiguous, because the earlier version of this site was not: SkyDrop is an
+            unarmed delivery aircraft. It carries supplies and nothing else. Microptor holds no
+            Arms Act or IDR Act industrial licence.
+          </p>
+          <p class="text-ink-3">
+            No payload, range or endurance figures are published for SkyDrop.
+          </p>
+        </div>
+      </article>
+    </div>
+  </Section>
+
+  <ContactCta
+    title="Want to be told when a platform is ready?"
+    body="If Hawkeye or SkyDrop is closer to what you need than HeatViper is, tell us what the job looks like. It shapes what we build next, and we will come back to you when there is something real to show."
+  />
+</Base>

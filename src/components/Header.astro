@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import logo from '~/assets/images/logo.png';
+import { primaryNav } from '~/config/nav';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="MICROPTOR home">
+      <Image src={logo} alt="" width={28} height={28} loading="eager" class="h-7 w-7 object-contain" />
+      <span class="font-display text-lg font-bold tracking-[0.14em] text-ink-hi">MICROPTOR</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+      {primaryNav.map((item) =>
+        item.children ? (
+          <div class="relative" data-dropdown>
+            <button
+              type="button"
+              data-dropdown-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+              class:list={[
+                'flex items-center gap-1.5 rounded px-3 py-2 text-sm font-medium transition-colors',
+                isActive(item.href) ? 'text-ink-hi' : 'text-ink-2 hover:text-ink-hi',
+              ]}
+            >
+              {item.label}
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" class="transition-transform">
+                <path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div
+              data-dropdown-panel
+              hidden
+              class="absolute right-0 mt-1 min-w-56 rounded-lg border border-line bg-surface p-1.5 shadow-xl"
+            >
+              {item.children.map((child) => (
+                <a
+                  href={child.href}
+                  aria-current={path === child.href ? 'page' : undefined}
+                  class="block rounded px-3 py-2 text-sm text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink-hi aria-[current=page]:text-accent"
+                >
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'rounded px-3 py-2 text-sm font-medium transition-colors',
+              isActive(item.href) ? 'text-ink-hi' : 'text-ink-2 hover:text-ink-hi',
+            ]}
+          >
+            {item.label}
+          </a>
+        )
+      )}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/contact"
+        class="hidden rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hi sm:inline-flex"
+      >
+        Request a demonstration
+      </a>
+      <button
+        type="button"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="rounded-md border border-line p-2 text-ink-hi lg:hidden"
+      >
+        <span class="sr-only">Open menu</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" hidden class="border-t border-line bg-surface lg:hidden">
+    <nav class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6" aria-label="Mobile">
+      {primaryNav.map((item) => (
+        <div>
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class="block rounded px-3 py-3 text-base font-medium text-ink-hi hover:bg-surface-2"
+          >
+            {item.label}
+          </a>
+          {item.children && (
+            <div class="ml-3 border-l border-line pl-3">
+              {item.children.map((child) => (
+                <a href={child.href} class="block rounded px-3 py-2.5 text-sm text-ink-2 hover:bg-surface-2 hover:text-ink-hi">
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+      <a href="/careers" class="block rounded px-3 py-3 text-base font-medium text-ink-hi hover:bg-surface-2">Careers</a>
+      <a
+        href="/contact"
+        class="mt-2 block rounded-md bg-accent px-4 py-3 text-center text-base font-semibold text-on-accent"
+      >
+        Request a demonstration
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Desktop dropdowns
+  document.querySelectorAll('[data-dropdown]').forEach((root) => {
+    const trigger = root.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+    const panel = root.querySelector<HTMLElement>('[data-dropdown-panel]');
+    if (!trigger || !panel) return;
+
+    const close = () => {
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    };
+    const open = () => {
+      document.querySelectorAll<HTMLElement>('[data-dropdown-panel]').forEach((p) => (p.hidden = true));
+      document
+        .querySelectorAll('[data-dropdown-trigger]')
+        .forEach((t) => t.setAttribute('aria-expanded', 'false'));
+      panel.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+    };
+
+    trigger.addEventListener('click', () => (panel.hidden ? open() : close()));
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget as Node)) close();
+    });
+    root.addEventListener('keydown', (e) => {
+      if ((e as KeyboardEvent).key === 'Escape') {
+        close();
+        trigger.focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-dropdown]')) {
+      document.querySelectorAll<HTMLElement>('[data-dropdown-panel]').forEach((p) => (p.hidden = true));
+      document
+        .querySelectorAll('[data-dropdown-trigger]')
+        .forEach((t) => t.setAttribute('aria-expanded', 'false'));
+    }
+  });
+
+  // Mobile drawer
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const openNow = menu.hidden;
+      menu.hidden = !openNow;
+      toggle.setAttribute('aria-expanded', String(openNow));
+      toggle.querySelector('.sr-only')!.textContent = openNow ? 'Close menu' : 'Open menu';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        menu.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
+</script>

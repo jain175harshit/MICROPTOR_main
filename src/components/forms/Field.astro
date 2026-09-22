@@ -1,0 +1,52 @@
+---
+interface Props {
+  label: string;
+  id: string;
+  name?: string;
+  type?: string;
+  as?: 'input' | 'textarea' | 'select';
+  required?: boolean;
+  placeholder?: string;
+  hint?: string;
+  rows?: number;
+  options?: readonly string[];
+  dataAttr?: string;
+}
+
+const {
+  label, id, name, type = 'text', as = 'input',
+  required = false, placeholder, hint, rows = 6, options = [], dataAttr,
+} = Astro.props;
+
+const hintId = hint ? `${id}-hint` : undefined;
+const base =
+  'w-full rounded-md border border-line bg-surface-2 px-3.5 py-2.5 text-ink placeholder:text-ink-3 transition-colors focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+const extra = dataAttr ? { [dataAttr]: '' } : {};
+---
+
+<div>
+  <label for={id} class="mb-1.5 block text-sm font-medium text-ink-2">
+    {label}
+    {required && <span class="text-accent" aria-hidden="true"> *</span>}
+    {required && <span class="sr-only"> (required)</span>}
+  </label>
+
+  {as === 'textarea' && (
+    <textarea id={id} name={name} rows={rows} required={required} placeholder={placeholder}
+      aria-describedby={hintId} class={base} {...extra}></textarea>
+  )}
+
+  {as === 'select' && (
+    <select id={id} name={name} required={required} aria-describedby={hintId} class={base} {...extra}>
+      <option value="">Please select&hellip;</option>
+      {options.map((o) => <option value={o}>{o}</option>)}
+    </select>
+  )}
+
+  {as === 'input' && (
+    <input id={id} name={name} type={type} required={required} placeholder={placeholder}
+      aria-describedby={hintId} class={base} {...extra} />
+  )}
+
+  {hint && <p id={hintId} class="mt-1.5 text-sm text-ink-3">{hint}</p>}
+</div>

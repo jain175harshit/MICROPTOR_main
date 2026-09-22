@@ -1,0 +1,145 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import FaqSection from '~/components/seo/FaqSection.astro';
+import ContactCta from '~/components/ui/ContactCta.astro';
+
+/* TODO: CONFIRM - review this page against current DGCA guidance before launch and
+   update the "last reviewed" date below. Drone Rules 2021 has been amended more than
+   once since it was notified; nothing here should be relied on without checking. */
+const lastReviewed = 'TODO: CONFIRM date';
+
+const zones = [
+  { name: 'Green zone', body: 'Uncontrolled airspace where flight up to 400 ft AGL needs no prior permission. A reduced ceiling of 200 ft applies in the band 8-12 km from an operational aerodrome perimeter. Most industrial sites away from airports fall here.' },
+  { name: 'Yellow zone', body: 'Controlled airspace where permission from the relevant air traffic authority is required before flying. Typically the area around aerodromes and certain other controlled regions.' },
+  { name: 'Red zone', body: 'No-fly. Flight is permitted only with central government authorisation. Defence installations, some international borders and other designated areas. If your site is here, an aerial survey is not a realistic option.' },
+];
+
+const faqs = [
+  {
+    q: 'What is DGCA type certification and why does it matter?',
+    a: 'A type certificate confirms a drone model meets the certification standards set by the DGCA. Under Drone Rules 2021, a drone must hold one before it can be manufactured or imported for sale and operated commercially in India. It certifies the model, not the individual aircraft - each aircraft you own still needs its own registration. Drones used purely for research and development, and nano-category drones, are treated differently.',
+  },
+  {
+    q: 'What is a UIN and who is responsible for getting one?',
+    a: 'A Unique Identification Number is the registration for an individual aircraft, obtained through the DigitalSky portal. The responsibility sits with the owner or operator, not the manufacturer. If you buy a drone, registering it is your obligation, and transfer of ownership must be recorded too.',
+  },
+  {
+    q: 'Do our staff need a licence to fly it?',
+    a: 'To operate commercially, yes - a Remote Pilot Certificate obtained through a DGCA-authorised Remote Pilot Training Organisation. Requirements are lighter for nano-category drones and for micro drones flown non-commercially. A pilot flying your site for business purposes needs the certificate.',
+  },
+  {
+    q: 'What is NPNT?',
+    a: 'No Permission, No Takeoff. The aircraft obtains a digital permission before it will fly, which is how the framework ties a given flight to a registered aircraft, a certified pilot and permitted airspace. It is a software and hardware compliance requirement on the drone itself.',
+  },
+  {
+    q: 'Do we need insurance?',
+    a: 'Third-party insurance is required for drone operations, with narrow exemptions. Your broker will want the aircraft category and the intended operation, both of which we can supply.',
+  },
+  {
+    q: 'Who is liable if something goes wrong on our site?',
+    a: 'It depends on who is flying. If your staff operate the aircraft, the operator responsibilities - registration, certified pilots, airspace permission, insurance - are yours. If we fly a survey as a service, they are ours. Getting this written down before the first sortie is worth the half hour it takes.',
+  },
+];
+---
+
+<Base
+  title="DGCA Drone Rules & Type Certification Explained"
+  description="What Drone Rules 2021 requires of a drone operator in India: type certification, UIN registration, Remote Pilot Certificates and airspace zones."
+  ogImage="/og/compliance.png"
+>
+  <PageHero
+    eyebrow="Compliance"
+    title="What the rules actually require of you"
+    lede="Most drone pages treat regulation as a disclaimer. If you are about to put an aircraft over your own site, it is the part you most need to understand — so this is written as an explanation, not a legal shield."
+  >
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'Compliance', href: '/compliance' }]} />
+  </PageHero>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">The framework</h2>
+      </div>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          Civil drone operation in India is governed by the Drone Rules, 2021, notified by the
+          Ministry of Civil Aviation and administered by the DGCA. They replaced a considerably more
+          restrictive regime and cut the paperwork substantially, but they did not make drones
+          unregulated.
+        </p>
+        <p>
+          Four things have to line up before a commercial flight is lawful: the drone model is type
+          certified, the individual aircraft is registered with a UIN, the pilot holds a Remote Pilot
+          Certificate, and the airspace permits the flight.
+        </p>
+        <p>
+          Drones are categorised by all-up weight &mdash; nano up to 250 g, micro up to 2 kg, small up
+          to 25 kg, medium up to 150 kg, large above that. The category drives which obligations
+          apply, so it is the first thing to establish.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-bold sm:text-3xl">Airspace zones</h2>
+    <p class="measure mt-4 text-ink-2">
+      The DGCA publishes an interactive airspace map. Your site sits in one of three zones, and which
+      one decides whether a survey is straightforward, needs permission, or is off the table. We
+      check this before quoting.
+    </p>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {zones.map((z) => (
+        <div class="rounded-xl border border-line bg-canvas p-6">
+          <h3 class="font-display text-lg font-semibold text-ink-hi">{z.name}</h3>
+          <p class="mt-3 text-sm text-ink-2">{z.body}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">Where Microptor stands</h2>
+      </div>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          We are working through the DGCA type certification process. We are stating that as a
+          process in progress rather than a completed one, because it is.
+        </p>
+        <div class="rounded-lg border border-warn/40 bg-warn/5 p-5 text-ink-2">
+          <p class="font-semibold text-ink-hi">Before this page goes live</p>
+          <p class="mt-2 text-sm">
+            TODO: CONFIRM and state the exact certification stage &mdash; whether an application has
+            been filed, with which certification body, and the expected timeline. State it truthfully
+            including if the answer is "in preparation". An institutional buyer will ask for the
+            reference number, and a vague answer here is worse than an honest early-stage one.
+          </p>
+        </div>
+        <p>
+          What we can commit to now: we will not tell you an aircraft is certified when it is not,
+          and we will tell you plainly if regulation means we cannot serve your site.
+        </p>
+        <p class="text-sm text-ink-3">Last reviewed: {lastReviewed}</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <FaqSection items={faqs} title="Questions buyers actually ask" />
+    <p class="measure mt-10 text-sm text-ink-3">
+      This page is general guidance, not legal advice, and the rules are amended from time to time.
+      Check current DGCA guidance for your specific operation, or ask us and we will point you at the
+      relevant source.
+    </p>
+  </Section>
+
+  <ContactCta
+    title="Not sure which zone your site is in?"
+    body="Send us the location and we will tell you the zone classification and what it would take to fly there — before any discussion of equipment."
+  />
+</Base>

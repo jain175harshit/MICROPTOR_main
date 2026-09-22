@@ -1,0 +1,92 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import { jobs } from '~/config/jobs';
+import { company, mailto } from '~/config/company';
+---
+
+<Base
+  title="Careers — Build Thermal UAS Systems in Surat"
+  description="Open engineering roles at Microptor in Surat, Gujarat: embedded systems, computer vision and field operations. Small team, early stage, real hardware."
+  ogImage="/og/careers.png"
+>
+  <PageHero
+    eyebrow="Careers"
+    title="Small team, real hardware, early enough that your work is visible"
+    lede="We are a young company in Surat building thermal imaging aircraft. If you want your name on something that flies rather than on a ticket in someone else's backlog, this is the stage to join at."
+  >
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'Careers', href: '/careers' }]} />
+  </PageHero>
+
+  <Section>
+    <h2 class="text-2xl font-bold sm:text-3xl">Open roles</h2>
+    <p class="mt-3 text-ink-2">{jobs.length} positions, all based in {company.location.locality}.</p>
+
+    <div class="mt-10 space-y-6">
+      {jobs.map((j) => (
+        <article class="rounded-xl border border-line bg-surface p-6 md:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h3 class="font-display text-xl font-semibold text-ink-hi">{j.title}</h3>
+              <p class="mt-2 text-ink-2">{j.blurb}</p>
+            </div>
+            <a
+              href={`/apply?position=${encodeURIComponent(j.title)}`}
+              class="shrink-0 rounded-md bg-accent px-5 py-2.5 font-semibold text-on-accent transition-colors hover:bg-accent-hi"
+            >
+              Apply
+            </a>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded border border-line px-2.5 py-1 font-mono text-xs text-ink-3">{j.team}</span>
+            <span class="rounded border border-line px-2.5 py-1 font-mono text-xs text-ink-3">{j.location}</span>
+            {j.type.map((t) => (
+              <span class="rounded border border-line px-2.5 py-1 font-mono text-xs text-ink-3">{t}</span>
+            ))}
+          </div>
+
+          <ul class="mt-5 space-y-2 text-sm text-ink-2">
+            {j.reqs.map((r) => (
+              <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>{r}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">Being straight about the stage</h2>
+        <div class="measure mt-5 space-y-4 text-ink-2">
+          <p>
+            We are pre-revenue with one platform and two in development. That means real ownership
+            and real uncertainty, in roughly equal measure. If you need a large team and a settled
+            roadmap, this is not that.
+          </p>
+          <p>
+            You would work on hardware that exists, see it fly, and hear directly from the people
+            using it.
+          </p>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">Nothing listed that fits?</h2>
+        <p class="measure mt-5 text-ink-2">
+          Write to us anyway. A small team hires when it meets the right person more often than when
+          it posts a role.
+        </p>
+        <a
+          href={mailto(company.email.careers, 'Job Application - MICROPTOR')}
+          class="mt-6 inline-block rounded-md border border-line-strong px-6 py-3 font-semibold text-ink-hi transition-colors hover:border-accent"
+        >
+          Email {company.email.careers}
+        </a>
+      </div>
+    </div>
+  </Section>
+</Base>

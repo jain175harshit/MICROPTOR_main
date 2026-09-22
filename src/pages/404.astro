@@ -1,0 +1,18 @@
+---
+import Base from '~/layouts/Base.astro';
+---
+<Base title="Page Not Found" description="That page does not exist." noindex>
+  <div class="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 md:py-32">
+    <p class="label-mono">404</p>
+    <h1 class="mt-4 text-3xl font-bold sm:text-4xl">That page is not here</h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-ink-2">
+      The link may be out of date. The site was restructured recently, and a few old addresses now
+      point somewhere more useful.
+    </p>
+    <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="/" class="rounded-md bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hi">Home</a>
+      <a href="/heatviper" class="rounded-md border border-line-strong px-6 py-3 font-semibold text-ink-hi transition-colors hover:border-accent">HeatViper</a>
+      <a href="/contact" class="rounded-md border border-line-strong px-6 py-3 font-semibold text-ink-hi transition-colors hover:border-accent">Contact</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# env
+.env
+.env.*
+!.env.example
+
+# os / editor cruft
+.DS_Store
+*.DS_Store
+(1).DS_Store
+.vscode/
+"(1).vscode"/
+
+# archives
+*.tar.gz
+.og-fonts/

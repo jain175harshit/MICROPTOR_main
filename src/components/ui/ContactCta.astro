@@ -1,0 +1,33 @@
+---
+import { company, mailto, tel } from '~/config/company';
+interface Props { title?: string; body?: string; }
+const {
+  title = 'Arrange a demonstration',
+  body = 'Tell us about the site and what you need covered. We will come back with whether HeatViper is a fit, and say so plainly if it is not.',
+} = Astro.props;
+---
+<section class="border-y border-line bg-surface">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="grid gap-10 md:grid-cols-2 md:items-center">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">{title}</h2>
+        <p class="measure mt-4 text-ink-2">{body}</p>
+        <p class="mt-4 text-sm text-ink-3">
+          We reply within {company.responseTimeDays} working days.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 md:items-end">
+        <a href="/contact" class="rounded-md bg-accent px-6 py-3 text-center font-semibold text-on-accent transition-colors hover:bg-accent-hi">
+          Request a demonstration
+        </a>
+        <a href="/capability-brief" class="rounded-md border border-line-strong px-6 py-3 text-center font-semibold text-ink-hi transition-colors hover:border-accent">
+          Download capability brief
+        </a>
+        <div class="mt-2 flex flex-col gap-1 text-sm md:items-end">
+          <a href={mailto()} class="text-ink-2 hover:text-accent">{company.email.general}</a>
+          <a href={tel(company.phone.primary)} class="text-ink-2 hover:text-accent">{company.phone.primary.display}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

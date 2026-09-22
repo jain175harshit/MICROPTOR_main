@@ -1,0 +1,43 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import BriefGateForm from '~/components/forms/BriefGateForm.astro';
+---
+
+<Base
+  title="Capability Brief — Thermal Aerial Observation"
+  description="Download the Microptor capability brief: what HeatViper does, where thermal observation earns its place, operating limits, and regulatory position."
+  ogImage="/og/capability-brief.png"
+>
+  <PageHero
+    eyebrow="Capability brief"
+    title="The document you can forward to whoever signs off"
+    lede="A short technical brief covering what the platform does, where it fits, what it will not do, and where we stand on regulation. Written to be read by someone who was not in the meeting."
+  >
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'Capability brief', href: '/capability-brief' }]} />
+  </PageHero>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold">What is in it</h2>
+        <ul class="mt-6 space-y-3 text-ink-2">
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>What thermal observation finds that visible-light cameras do not</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>The HeatViper platform and its operating envelope</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Three worked deployment profiles, with what a sortie actually involves</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>What the approach does not do, so a bad fit is ruled out early</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Regulatory position under Drone Rules 2021 and what it means for you</li>
+        </ul>
+        <p class="measure mt-8 text-sm text-ink-3">
+          No specification table &mdash; we send measured figures on request, with the method used to
+          obtain them, rather than printing numbers we cannot evidence.
+        </p>
+      </div>
+      <div class="rounded-xl border border-line bg-surface p-6 md:p-8">
+        <BriefGateForm />
+      </div>
+    </div>
+  </Section>
+</Base>

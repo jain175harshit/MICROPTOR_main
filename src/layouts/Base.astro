@@ -1,0 +1,89 @@
+---
+import '~/styles/global.css';
+import Seo from '~/components/seo/Seo.astro';
+import JsonLd from '~/components/seo/JsonLd.astro';
+import Header from '~/components/Header.astro';
+import Footer from '~/components/Footer.astro';
+import Analytics from '~/components/Analytics.astro';
+import { company, site } from '~/config/company';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, ogImage, noindex, type, schema } = Astro.props;
+
+// sameAs is deliberately omitted while company.social is empty - do not
+// emit an empty array, and never invent profile URLs.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.name,
+  legalName: company.legalName,
+  url: site.url,
+  logo: new URL('/apple-touch-icon.png', site.url).href,
+  foundingDate: String(company.foundingYear),
+  description: site.defaultDescription,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: company.location.locality,
+    addressRegion: company.location.region,
+    addressCountry: company.location.country,
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: company.phone.primary.e164,
+    email: company.email.general,
+    areaServed: 'IN',
+    availableLanguage: ['English', 'Hindi', 'Gujarati'],
+  },
+  ...(company.social.length ? { sameAs: company.social.map((s) => s.url) } : {}),
+};
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <Seo title={title} description={description} ogImage={ogImage} noindex={noindex} type={type} />
+    <JsonLd schema={organization} />
+    {schema && <JsonLd schema={schema} />}
+
+    <slot name="head" />
+  </head>
+
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only z-[100] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
+    >
+      Skip to content
+    </a>
+
+    <Header />
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <Analytics />
+    <script src="~/scripts/attribution.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+---
+interface Props { id?: string; class?: string; tone?: 'canvas' | 'surface'; }
+const { id, class: cls = '', tone = 'canvas' } = Astro.props;
+---
+<section id={id} class:list={[tone === 'surface' && 'border-y border-line bg-surface', cls]}>
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+    <slot />
+  </div>
+</section>

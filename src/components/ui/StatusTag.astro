@@ -1,0 +1,12 @@
+---
+interface Props { status: 'in-service' | 'in-development'; }
+const { status } = Astro.props;
+const map = {
+  'in-service': { label: 'In service', cls: 'border-ok/40 bg-ok/10 text-ok' },
+  'in-development': { label: 'In development', cls: 'border-warn/40 bg-warn/10 text-warn' },
+};
+const s = map[status];
+---
+<span class:list={['inline-flex items-center rounded-full border px-3 py-1 font-mono text-xs uppercase tracking-[0.1em]', s.cls]}>
+  {s.label}
+</span>

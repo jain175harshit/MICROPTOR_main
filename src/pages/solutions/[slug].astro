@@ -1,0 +1,108 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import FaqSection from '~/components/seo/FaqSection.astro';
+import ContactCta from '~/components/ui/ContactCta.astro';
+import { solutions } from '~/config/solutions';
+
+export function getStaticPaths() {
+  return solutions.map((s) => ({ params: { slug: s.slug }, props: { solution: s } }));
+}
+
+const { solution: s } = Astro.props;
+---
+
+<Base title={s.seoTitle} description={s.description} ogImage={`/og/solutions-${s.slug}.png`}>
+  <PageHero eyebrow={s.eyebrow} title={s.title} lede={s.lede}>
+    <Breadcrumbs
+      slot="breadcrumbs"
+      trail={[{ label: 'Solutions', href: '/solutions' }, { label: s.nav, href: `/solutions/${s.slug}` }]}
+    />
+  </PageHero>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">The problem</h2>
+        <div class="measure mt-6 space-y-4 text-ink-2">
+          {s.problem.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">What changes</h2>
+        <div class="measure mt-6 space-y-4 text-ink-2">
+          {s.change.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-bold sm:text-3xl">What a sortie actually looks like</h2>
+    <p class="measure mt-4 text-ink-2">
+      One flight, start to finish, so you can judge whether it fits how your site already works.
+    </p>
+    <ol class="mt-10 space-y-0 border-l border-line">
+      {s.mission.map((m) => (
+        <li class="relative pb-8 pl-8 last:pb-0">
+          <span class="absolute -left-[5px] top-1.5 size-2.5 rounded-full bg-accent"></span>
+          <span class="label-mono block">{m.time}</span>
+          <p class="measure mt-1.5 text-ink-2">{m.step}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">What you receive</h2>
+        <ul class="mt-6 space-y-3">
+          {s.deliverables.map((d) => (
+            <li class="flex gap-3 text-ink-2">
+              <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>{d}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-xl border border-line bg-surface p-6 md:p-8">
+        <h2 class="text-2xl font-bold sm:text-3xl">What it does not do</h2>
+        <p class="measure mt-3 text-sm text-ink-3">
+          If any of these rule it out for you, better to know now than after a demonstration.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {s.limits.map((l) => (
+            <li class="flex gap-3 text-ink-2">
+              <span class="mt-2 size-1.5 shrink-0 rounded-full bg-line-strong"></span>{l}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <FaqSection items={s.faqs} />
+  </Section>
+
+  <Section>
+    <div class="grid gap-6 md:grid-cols-2">
+      <a href="/heatviper" class="group rounded-xl border border-line p-6 transition-colors hover:border-accent">
+        <span class="label-mono">Platform</span>
+        <h3 class="mt-2 font-display text-lg font-semibold text-ink-hi">HeatViper</h3>
+        <p class="mt-2 text-sm text-ink-2">The aircraft that flies this work, and its operating limits.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-accent">See the platform &rarr;</span>
+      </a>
+      <a href="/compliance" class="group rounded-xl border border-line p-6 transition-colors hover:border-accent">
+        <span class="label-mono">Regulation</span>
+        <h3 class="mt-2 font-display text-lg font-semibold text-ink-hi">Compliance</h3>
+        <p class="mt-2 text-sm text-ink-2">What Drone Rules 2021 requires of you as the operator of a site.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-accent">Read the rules &rarr;</span>
+      </a>
+    </div>
+  </Section>
+
+  <ContactCta />
+</Base>

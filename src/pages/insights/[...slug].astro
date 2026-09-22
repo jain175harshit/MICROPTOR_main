@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import Section from '~/components/ui/Section.astro';
+import ContactCta from '~/components/ui/ContactCta.astro';
+import { company, site } from '~/config/company';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishDate.toISOString(),
+  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
+  author: { '@type': 'Organization', name: company.name },
+  publisher: { '@type': 'Organization', name: company.name },
+  mainEntityOfPage: `${site.url}/insights/${post.id}`,
+};
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  ogImage={`/og/insights-${post.id}.png`}
+  schema={schema}
+>
+  <div class="border-b border-line">
+    <div class="mx-auto max-w-7xl px-4 pb-12 pt-12 sm:px-6 md:pb-16">
+      <Breadcrumbs trail={[{ label: 'Insights', href: '/insights' }, { label: post.data.title, href: `/insights/${post.id}` }]} />
+      <div class="flex flex-wrap items-center gap-3">
+        <time datetime={post.data.publishDate.toISOString()} class="label-mono">
+          {fmt(post.data.publishDate)}
+        </time>
+        {post.data.tags.map((t) => (
+          <span class="rounded border border-line px-2 py-0.5 font-mono text-xs text-ink-3">{t}</span>
+        ))}
+      </div>
+      <h1 class="mt-4 max-w-4xl text-3xl font-bold leading-[1.15] sm:text-4xl md:text-5xl">
+        {post.data.title}
+      </h1>
+      <p class="measure mt-5 text-lg text-ink-2">{post.data.description}</p>
+    </div>
+  </div>
+
+  <Section>
+    <article class="prose"><Content /></article>
+  </Section>
+
+  <ContactCta />
+</Base>

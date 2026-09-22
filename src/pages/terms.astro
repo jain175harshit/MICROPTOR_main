@@ -1,0 +1,86 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import { company, mailto } from '~/config/company';
+
+/* TODO: CONFIRM - have these reviewed by a lawyer and set a real effective date. */
+const effective = 'TODO: CONFIRM date';
+---
+
+<Base
+  title="Terms of Use"
+  description="Terms governing use of the Microptor website and the information published on it."
+  ogImage="/og/terms.png"
+>
+  <PageHero eyebrow="Legal" title="Terms of use">
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'Terms', href: '/terms' }]} />
+  </PageHero>
+
+  <Section>
+    <div class="prose">
+      <p>These terms govern your use of this website. Using it means you accept them.</p>
+
+      <h2>About the information here</h2>
+      <p>
+        We publish what we can substantiate. Where a figure has not been measured, the page says so
+        rather than estimating. Platforms described as in development are not available for sale and
+        carry no specifications.
+      </p>
+      <p>
+        Product imagery on this site is labelled where it is a conceptual render rather than a
+        photograph of production hardware. The thermal comparison on the HeatViper page is labelled
+        illustrative, because it is a simulated treatment rather than captured sensor output.
+      </p>
+      <p>
+        Nothing on this site is an offer capable of acceptance. A supply of equipment or services is
+        governed by a separate written agreement.
+      </p>
+
+      <h2>Regulatory guidance is not legal advice</h2>
+      <p>
+        Our compliance page explains Indian drone regulation as we understand it. It is general
+        guidance, it may become out of date, and it is not legal advice. Check current DGCA guidance
+        for your own operation.
+      </p>
+
+      <h2>Your obligations as an operator</h2>
+      <p>If you operate equipment supplied by us, you are responsible for:</p>
+      <ul>
+        <li>Registering each aircraft and holding a valid UIN</li>
+        <li>Ensuring pilots hold a valid Remote Pilot Certificate</li>
+        <li>Obtaining airspace permission where the zone requires it</li>
+        <li>Holding the insurance the rules require</li>
+        <li>Complying with privacy law regarding imagery you capture</li>
+      </ul>
+      <p>
+        Our equipment is intended for lawful observation, inspection and emergency-response work. It
+        is not to be used to carry a weapon or any prohibited payload, nor for unlawful surveillance.
+      </p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        The content of this site is ours unless stated otherwise. You may read it, share links to it,
+        and quote it with attribution. You may not reproduce it wholesale as your own.
+      </p>
+
+      <h2>Liability</h2>
+      <p>
+        We provide this website as it is. We are not liable for loss arising from reliance on general
+        information published here. This does not limit liability that cannot be limited by law.
+        Liability relating to supplied equipment or services is dealt with in the supply agreement,
+        not here.
+      </p>
+
+      <h2>Governing law and contact</h2>
+      <p>
+        These terms are governed by the laws of India, with courts at
+        {' '}{company.location.locality}, {company.location.region} having jurisdiction. Questions go
+        to <a href={mailto()}>{company.email.general}</a>.
+      </p>
+      <hr />
+      <p><em>Effective: {effective}</em></p>
+    </div>
+  </Section>
+</Base>

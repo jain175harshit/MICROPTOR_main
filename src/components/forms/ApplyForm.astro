@@ -1,0 +1,49 @@
+---
+import { APPLY_FORM } from '~/config/forms';
+import Field from './Field.astro';
+const f = APPLY_FORM.fields;
+---
+
+<form
+  id="application-form"
+  method="POST"
+  action={APPLY_FORM.action}
+  data-google-form
+  data-redirect="/thanks"
+  data-message-field={f.message}
+  class="space-y-5"
+>
+  <input type="hidden" name="submit" value="Submit" />
+
+  <Field label="Full name" id="name" name={f.name} required placeholder="Jane Doe" />
+  <Field label="Email address" id="email" name={f.email} type="email" required placeholder="jane@example.com" />
+  <Field label="Phone number" id="phone" name={f.phone} type="tel" required placeholder="+91 98765 43210" />
+  <Field label="Position applying for" id="position" name={f.position} required placeholder="Embedded Systems Engineer" />
+  <Field
+    label="Resume, LinkedIn or portfolio link"
+    id="resume"
+    name={f.resume}
+    required
+    placeholder="https://linkedin.com/in/yourname"
+    hint="A public link, please - we cannot accept file uploads through this form."
+  />
+  <Field
+    label="Why do you want to join us?"
+    id="message"
+    name={f.message}
+    as="textarea"
+    required
+    placeholder="Tell us about your experience and what draws you to this role."
+  />
+
+  <p data-form-status role="alert" aria-live="polite" class="text-sm text-accent-hi"></p>
+
+  <button
+    type="submit"
+    class="w-full rounded-md bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hi disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+  >
+    Submit application
+  </button>
+</form>
+
+<script src="~/scripts/google-form.ts"></script>

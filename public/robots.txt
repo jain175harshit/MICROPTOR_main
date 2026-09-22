@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Gated asset - should not rank and bypass the form
+Disallow: /downloads/
+
+Sitemap: https://www.microptor.com/sitemap-index.xml

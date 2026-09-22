@@ -1,0 +1,234 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import StatusTag from '~/components/ui/StatusTag.astro';
+import ThermalReveal from '~/components/ThermalReveal.astro';
+import ContactForm from '~/components/forms/ContactForm.astro';
+import { company } from '~/config/company';
+
+/*
+  NOTE ON SPECIFICATIONS - read before editing.
+
+  No numeric specification appears on this page. The figures carried by the
+  previous site (5 km control range, 25 minute flight time, 640x480 sensor,
+  -40C to 550C) were not backed by a test log, and two of them existed only in
+  a decorative overlay on the home page.
+
+  To publish a specification table, fill this in and uncomment the SpecTable
+  block below. Every row needs a measured value AND how it was measured. If a
+  row cannot be backed by a log, delete the row - do not estimate it.
+
+  TODO: CONFIRM - Endurance (hover / cruise, at what payload, what battery)
+  TODO: CONFIRM - Maximum range under VLOS (and the link budget it assumes)
+  TODO: CONFIRM - Thermal sensor make, model, resolution and pixel pitch
+  TODO: CONFIRM - Scene temperature range and thermal sensitivity (NETD)
+  TODO: CONFIRM - Wind tolerance (sustained and gust)
+  TODO: CONFIRM - Operating temperature range for the airframe
+  TODO: CONFIRM - Maximum take-off mass and payload capacity
+  TODO: CONFIRM - Detection / recognition / identification distances for a
+                  human and a vehicle target, with the DRI standard used
+*/
+
+const usedFor = [
+  {
+    href: '/solutions/industrial-inspection',
+    title: 'Industrial inspection',
+    body: 'Find hot joints, failing bearings and underperforming solar strings without shutting the site down.',
+  },
+  {
+    href: '/solutions/perimeter-security',
+    title: 'Perimeter security',
+    body: 'Cover a long boundary at night without adding fixed posts or more foot patrols.',
+  },
+  {
+    href: '/solutions/emergency-response',
+    title: 'Emergency response',
+    body: 'See through smoke and darkness to locate people and identify hot spots before crews commit.',
+  },
+];
+---
+
+<Base
+  title="HeatViper Thermal Drone — Night Observation UAS"
+  description="HeatViper is a thermal observation drone for night and low-visibility work: industrial inspection, perimeter security and emergency response. Built in India."
+  ogImage="/og/heatviper.png"
+>
+  <PageHero
+    eyebrow="Platform"
+    title="HeatViper — thermal observation for sites that still need watching after dark"
+    lede="A thermal-imaging aircraft for operators who need to see heat rather than light: at night, through smoke, and across ground too large to walk."
+  >
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'Platforms', href: '/platforms' }, { label: 'HeatViper', href: '/heatviper' }]} />
+    <div class="mt-6"><StatusTag status="in-service" /></div>
+  </PageHero>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <ThermalReveal />
+
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">What it does</h2>
+        <div class="measure mt-6 space-y-5 text-ink-2">
+          <p>
+            A thermal camera measures infrared radiation that objects emit because of their own
+            temperature. It does not need light to form an image. That is the whole reason HeatViper
+            exists: the conditions where ordinary cameras stop being useful — full darkness, smoke,
+            haze, glare — are conditions where a thermal sensor carries on working.
+          </p>
+          <p>
+            People, animals, running machinery and recently driven vehicles are warmer than the
+            ground and the air around them. On a thermal image they separate from the background
+            without any need for illumination. A person crossing an unlit yard is visible as a shape
+            against cooler ground, at a distance where a visible-light camera would show nothing at
+            all.
+          </p>
+          <p>
+            The same physics finds faults. Electrical resistance makes heat, so a loose busbar
+            connection, a failing bearing or a bypassed solar string runs hotter than its neighbours.
+            Flying a consistent pattern over a plant or an array turns that temperature difference
+            into something you can see and log, while the site keeps running.
+          </p>
+          <p>
+            Thermal imaging also penetrates smoke far better than visible light does. In a fire or a
+            chemical release, that is the difference between committing a crew blind and knowing
+            where the heat and the people actually are.
+          </p>
+          <p>
+            HeatViper is flown by an operator within visual line of sight. It is an observation
+            platform: it carries a sensor and sends back imagery. It carries nothing else.
+          </p>
+        </div>
+
+        <div class="mt-8 rounded-lg border border-line bg-surface p-5">
+          <h3 class="font-display text-lg font-semibold">Specifications</h3>
+          <p class="measure mt-2 text-ink-2">
+            Full specifications are available on request. We publish figures once we can show how
+            they were measured, and we would rather send you a test log than a marketing table.
+          </p>
+          <a href="/contact" class="mt-4 inline-block font-semibold text-accent hover:text-accent-hi">
+            Request the specification sheet &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">Operating envelope</h2>
+        <p class="measure mt-4 text-ink-2">
+          What the aircraft will not do matters as much as what it will. These are the limits that
+          decide whether HeatViper suits your site.
+        </p>
+      </div>
+      <dl class="divide-y divide-line border-y border-line">
+        <div class="py-5">
+          <dt class="font-display font-semibold text-ink-hi">Visual line of sight</dt>
+          <dd class="measure mt-1.5 text-ink-2">
+            Flights are conducted within the pilot's visual line of sight. Beyond-line-of-sight
+            operation requires separate DGCA approval that we do not currently hold.
+          </dd>
+        </div>
+        <div class="py-5">
+          <dt class="font-display font-semibold text-ink-hi">Daylight hours and airspace</dt>
+          <dd class="measure mt-1.5 text-ink-2">
+            Night operation is permitted only where the airspace and the site allow it. We confirm
+            the zone classification for your location during the site survey, before quoting.
+          </dd>
+        </div>
+        <div class="py-5">
+          <dt class="font-display font-semibold text-ink-hi">Weather</dt>
+          <dd class="measure mt-1.5 text-ink-2">
+            Rotorcraft of this class do not fly in heavy rain or high wind. Thermal imaging also
+            degrades in heavy precipitation, because water in the air absorbs infrared.
+            <span class="text-ink-3">(TODO: CONFIRM measured wind tolerance.)</span>
+          </dd>
+        </div>
+        <div class="py-5">
+          <dt class="font-display font-semibold text-ink-hi">What thermal cannot do</dt>
+          <dd class="measure mt-1.5 text-ink-2">
+            It cannot see through walls, glass or solid obstructions. It shows surface temperature,
+            not what is behind a surface. It will not read a number plate or recognise a face — for
+            that you need a visible-light camera and enough light to use it.
+          </dd>
+        </div>
+        <div class="py-5">
+          <dt class="font-display font-semibold text-ink-hi">Endurance</dt>
+          <dd class="measure mt-1.5 text-ink-2">
+            A sortie is limited by battery. Continuous coverage means either battery swaps between
+            sorties or more than one aircraft.
+            <span class="text-ink-3">(TODO: CONFIRM measured endurance.)</span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">What you receive</h2>
+        <ul class="mt-6 space-y-3 text-ink-2">
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Airframe with the thermal payload fitted</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Ground control station and controller</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Battery set and charger</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Transit case</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Operator handover and training on site</li>
+        </ul>
+        <p class="measure mt-5 text-sm text-ink-3">
+          TODO: CONFIRM exact kit contents, battery count and training duration before launch.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">Regulatory status</h2>
+        <div class="measure mt-6 space-y-4 text-ink-2">
+          <p>
+            Any drone manufactured, sold or operated commercially in India must hold DGCA type
+            certification, and each aircraft must carry a UIN registered on DigitalSky. Your pilots
+            need a Remote Pilot Certificate.
+          </p>
+          <p>
+            We state our current position in that process plainly rather than implying more than is
+            true. <a href="/compliance" class="text-accent underline underline-offset-4 hover:text-accent-hi">Read the compliance page</a>
+            for what the rules require of you as an operator, and where Microptor stands.
+          </p>
+          <p class="text-sm text-ink-3">
+            TODO: CONFIRM and state the exact certification stage before launch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-bold sm:text-3xl">Where it is used</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {usedFor.map((u) => (
+        <a href={u.href} class="group rounded-xl border border-line bg-canvas p-6 transition-colors hover:border-accent">
+          <h3 class="font-display text-lg font-semibold text-ink-hi">{u.title}</h3>
+          <p class="mt-2 text-sm text-ink-2">{u.body}</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-accent">Read more &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="request-a-demonstration">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">Request a demonstration</h2>
+        <p class="measure mt-4 text-ink-2">
+          Tell us about the site — the area, the boundary length, what you are trying to find, and
+          whether the work is at night. We will tell you whether HeatViper fits, and say so if it
+          does not.
+        </p>
+        <p class="mt-4 text-sm text-ink-3">We reply within {company.responseTimeDays} working days.</p>
+      </div>
+      <ContactForm defaultSubject="HeatViper demonstration" submitLabel="Request a demonstration" />
+    </div>
+  </Section>
+</Base>

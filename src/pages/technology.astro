@@ -1,0 +1,159 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import ContactCta from '~/components/ui/ContactCta.astro';
+---
+
+<Base
+  title="Technology — Thermal Sensing, Autonomy and Data Handling"
+  description="How a thermal drone actually works: the sensing chain from infrared to image, the flight and autonomy stack, the control link, and where your footage ends up."
+  ogImage="/og/technology.png"
+>
+  <PageHero
+    eyebrow="Technology"
+    title="How the aircraft works, and where your footage ends up"
+    lede="Written for an evaluator who wants to understand the chain rather than be impressed by it."
+  >
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'Technology', href: '/technology' }]} />
+  </PageHero>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">The thermal sensing chain</h2>
+        <p class="measure mt-4 text-sm text-ink-3">From emitted infrared to something you can act on.</p>
+      </div>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          Everything above absolute zero emits infrared radiation, and the amount it emits depends on
+          its temperature. A thermal camera measures that radiation. It is not an amplified
+          night-vision image &mdash; there is no light being intensified, which is why it works when
+          there is no light at all.
+        </p>
+        <p>
+          The sensor is a microbolometer array. Each element changes electrical resistance as
+          incident infrared warms it, and reading that change across the array produces a temperature
+          map of the scene. Because it measures long-wave infrared rather than visible light, the
+          optics are germanium rather than glass &mdash; ordinary glass is opaque at these
+          wavelengths.
+        </p>
+        <p>
+          That raw map is then processed: corrected for sensor non-uniformity, stabilised, and mapped
+          onto a palette so a human can read it. The palette is a display choice, not data. An
+          ironbow or white-hot rendering of the same frame contains identical information.
+        </p>
+        <p>
+          The practical consequence is what the image is good for. It resolves temperature
+          differences extremely well and absolute detail poorly. You will see that a junction is
+          hotter than its neighbours, or that a shape in a field is warm. You will not read a serial
+          number or recognise a face.
+        </p>
+        <p class="text-sm text-ink-3">
+          TODO: CONFIRM &mdash; sensor make, model, resolution, pixel pitch and NETD, then state them
+          here with the source.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">Flight and autonomy</h2>
+        <p class="measure mt-4 text-sm text-ink-3">What the aircraft does by itself, and what it does not.</p>
+      </div>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          A flight controller runs the stabilisation loop, reading an inertial measurement unit and a
+          barometer several hundred times a second to hold attitude. Above that sits navigation,
+          which fuses GNSS position with the inertial solution to follow a planned route.
+        </p>
+        <p>
+          For inspection work, route following matters more than it sounds. Comparing a thermal
+          survey against last month's only means something if the aircraft flew the same altitude and
+          the same overlap. Repeatable geometry is what turns a picture into a trend.
+        </p>
+        <p>
+          Failsafes are the part worth asking about. On loss of the control link, or on low battery,
+          the aircraft returns to its launch point and lands. These behaviours are configured before
+          flight and tested as part of handover, not assumed.
+        </p>
+        <p>
+          HeatViper is flown by a pilot within visual line of sight. Autonomy here means the aircraft
+          holds a route without being hand-flown &mdash; it does not mean it operates unsupervised,
+          and it does not decide anything. Hawkeye, which is in development, is the platform intended
+          to launch and patrol on a schedule.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">Ground control and the link</h2>
+      </div>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          The ground station shows the operator a live video feed alongside aircraft telemetry
+          &mdash; position, altitude, attitude, battery state and link quality. Two radio paths are
+          involved: a control and telemetry link, and a video downlink.
+        </p>
+        <p>
+          Link range in a datasheet is measured in open ground with clear line of sight. Real sites
+          have buildings, tanks, stacks and other radio traffic, all of which reduce it. We survey
+          this at your site rather than quoting a number that was obtained somewhere else.
+        </p>
+        <p>
+          If the link drops, the aircraft executes its return-to-launch failsafe. It does not continue
+          the mission unattended.
+        </p>
+        <p class="text-sm text-ink-3">
+          TODO: CONFIRM &mdash; control and video link frequencies, and whether the links are
+          encrypted. Security and industrial buyers ask this early.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">Data handling</h2>
+        <p class="measure mt-4 text-sm text-ink-3">Where footage lives, who can reach it, and what we keep.</p>
+      </div>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          Imagery is recorded onboard and transferred to your ground station. It is your data. It
+          stays on hardware you control unless you ask us to do something else with it.
+        </p>
+        <p>
+          We do not route footage through a cloud service by default. There is no account to create,
+          no upload step, and nothing leaves your site as a condition of the equipment working. If
+          you want a cloud workflow, that is a conversation, not an assumption.
+        </p>
+        <p>
+          Where we fly a survey for you as a service, we hand over the imagery and the report. Any
+          working copy we hold is deleted on an agreed schedule, and that schedule goes in the
+          contract rather than being left to custom.
+        </p>
+        <p>
+          Aerial imagery of an industrial site is sensitive, and thermal imagery of people raises
+          questions a site operator should think about before flying, not after. Our compliance page
+          covers what the rules require; how you handle what you capture is worth a policy of its own.
+        </p>
+        <p class="text-sm text-ink-3">
+          TODO: CONFIRM &mdash; onboard storage medium, whether recordings are encrypted at rest, and
+          the retention period offered in service contracts.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <ContactCta
+    title="Ask a harder question"
+    body="If you are evaluating this properly you will have questions this page does not answer. Send them. A specific answer, including where the answer is 'we have not measured that yet', is more useful than a brochure."
+  />
+</Base>

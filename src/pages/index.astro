@@ -1,0 +1,220 @@
+---
+import { Image } from 'astro:assets';
+import Base from '~/layouts/Base.astro';
+import Section from '~/components/ui/Section.astro';
+import StatusTag from '~/components/ui/StatusTag.astro';
+import ContactCta from '~/components/ui/ContactCta.astro';
+import { solutions } from '~/config/solutions';
+import { company } from '~/config/company';
+import render from '~/assets/images/heatviper-render.png';
+
+const problems = [
+  {
+    title: 'Ground cameras need light',
+    body: 'A visible-light camera sees what is illuminated. Lighting a whole perimeter costs money to install and to run, and it tells anyone approaching exactly where the lit ground ends. Past that line the camera shows nothing.',
+  },
+  {
+    title: 'Fixed posts watch one direction',
+    body: 'Every fixed thermal post covers the arc it is pointed at, and creates a gap somewhere else. On a boundary measured in kilometres, complete fixed coverage is rarely affordable, so most sites accept the gaps.',
+  },
+  {
+    title: 'Patrols are in one place at a time',
+    body: 'A foot patrol covers ground slowly and on a route that can be learned. By the time someone reaches the far corner of a yard, whatever triggered the alarm has had several minutes to move.',
+  },
+];
+
+const roadmap = [
+  {
+    name: 'Hawkeye',
+    role: 'Autonomous patrol',
+    body: 'An aircraft that launches, flies a patrol pattern and returns without a pilot at the controls for each sortie, raising an alert when it sees something. In development. No specifications are published, because none have been measured.',
+  },
+  {
+    name: 'SkyDrop',
+    role: 'Payload logistics',
+    body: 'An unarmed logistics platform for delivering supplies to sites that are slow or unsafe to reach by road. In development. No specifications are published, because none have been measured.',
+  },
+];
+---
+
+<Base
+  title="Thermal Surveillance Drones for Industry & Security"
+  description="Thermal imaging drones for night and low-visibility aerial observation: industrial inspection, perimeter security and emergency response. Built in Surat."
+  ogImage="/og/home.png"
+>
+  {/* ---------- Hero ---------- */}
+  <div class="border-b border-line">
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
+      <div>
+        <p class="label-mono mb-5">Thermal aerial observation</p>
+        <h1 class="text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
+          Thermal aerial observation for sites that still need to be watched after dark.
+        </h1>
+        <p class="measure mt-6 text-lg text-ink-2">
+          We build thermal imaging aircraft for industrial and infrastructure operators, private
+          security firms, and emergency services &mdash; the people who have to see what is happening
+          at night, through smoke, or across more ground than anyone can walk.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="/contact" class="rounded-md bg-accent px-6 py-3 text-center font-semibold text-on-accent transition-colors hover:bg-accent-hi">
+            Request a demonstration
+          </a>
+          <a href="/capability-brief" class="rounded-md border border-line-strong px-6 py-3 text-center font-semibold text-ink-hi transition-colors hover:border-accent">
+            Download capability brief
+          </a>
+        </div>
+        <p class="mt-5 text-sm text-ink-3">
+          Designed and assembled in {company.location.locality}, {company.location.region}.
+          Founded {company.foundingYear}.
+        </p>
+      </div>
+
+      <figure>
+        <Image
+          src={render}
+          alt="HeatViper thermal observation aircraft, shown as a conceptual render."
+          widths={[480, 768, 1024]}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full rounded-xl border border-line object-cover"
+        />
+        <figcaption class="mt-3 text-sm text-ink-3">
+          Conceptual render &mdash; not the production airframe.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  {/* ---------- Problem ---------- */}
+  <Section tone="surface">
+    <h2 class="text-2xl font-bold sm:text-3xl">Why night coverage keeps failing</h2>
+    <p class="measure mt-4 text-ink-2">
+      Most sites already have cameras, lights and guards. The gap is not equipment &mdash; it is that
+      each of those things stops working at exactly the point where it matters.
+    </p>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {problems.map((p) => (
+        <div class="rounded-xl border border-line bg-canvas p-6">
+          <h3 class="font-display text-lg font-semibold text-ink-hi">{p.title}</h3>
+          <p class="mt-3 text-ink-2">{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  {/* ---------- HeatViper ---------- */}
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div>
+        <div class="mb-5 flex items-center gap-3">
+          <span class="label-mono">Our platform</span>
+          <StatusTag status="in-service" />
+        </div>
+        <h2 class="text-3xl font-bold sm:text-4xl">HeatViper</h2>
+        <p class="measure mt-5 text-lg text-ink-2">
+          A thermal-imaging aircraft that sees heat rather than light. It works in full darkness
+          because it does not need illumination to form an image, and it sees through smoke far
+          better than any visible-light camera can.
+        </p>
+        <ul class="mt-7 space-y-3 text-ink-2">
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Detects people, vehicles and running machinery by their own heat, with no lighting required</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Finds hot joints, failing bearings and underperforming solar strings while the plant stays live</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>Retains usable imagery in smoke and haze, where visible-light cameras do not</li>
+          <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>An observation platform only &mdash; it carries a sensor and nothing else</li>
+        </ul>
+        <a href="/heatviper" class="mt-8 inline-block font-semibold text-accent hover:text-accent-hi">
+          See the platform and its operating limits &rarr;
+        </a>
+      </div>
+      <div class="rounded-xl border border-line bg-surface p-6 md:p-8">
+        <h3 class="font-display text-lg font-semibold text-ink-hi">On specifications</h3>
+        <p class="measure mt-3 text-ink-2">
+          We do not publish range, endurance or sensor figures on this site. Numbers we cannot show
+          you a test log for are not worth printing, and a buyer who checks would find that out
+          anyway.
+        </p>
+        <p class="measure mt-4 text-ink-2">
+          Ask us and we will send what we have measured, together with how we measured it.
+        </p>
+        <a href="/contact" class="mt-5 inline-block font-semibold text-accent hover:text-accent-hi">
+          Request the specification sheet &rarr;
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  {/* ---------- Where it is used ---------- */}
+  <Section tone="surface">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="text-2xl font-bold sm:text-3xl">Where it is used</h2>
+      <a href="/solutions" class="text-sm font-semibold text-accent hover:text-accent-hi">All solutions &rarr;</a>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {solutions.map((s) => (
+        <a href={`/solutions/${s.slug}`} class="group flex flex-col rounded-xl border border-line bg-canvas p-6 transition-colors hover:border-accent">
+          <h3 class="font-display text-lg font-semibold text-ink-hi">{s.nav}</h3>
+          <p class="mt-3 flex-1 text-sm text-ink-2">{s.lede}</p>
+          <span class="mt-5 text-sm font-semibold text-accent">Read more &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  {/* ---------- How we build ---------- */}
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+      <h2 class="text-2xl font-bold sm:text-3xl">How we build</h2>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          Microptor was founded in {company.foundingYear} and works out of
+          {' '}{company.location.locality}, {company.location.region}. We are an early-stage
+          engineering company, and we would rather say that plainly than imply a scale we do not
+          have.
+        </p>
+        <p>
+          The aircraft are designed and assembled here. We integrate at component level rather than
+          rebadging a finished platform, which means we can answer questions about what is inside
+          one and change it when a customer needs something different.
+        </p>
+        <p>
+          Every claim on this site is meant to survive a procurement officer asking how we know.
+          Where we have not measured something yet, the page says so instead of estimating. Where a
+          platform is not finished, it is listed as in development and carries no specifications.
+        </p>
+        <p>
+          On regulation, we are working through the DGCA type certification process required before
+          a drone can be manufactured, sold or operated commercially in India.
+          <a href="/compliance" class="text-accent underline underline-offset-4 hover:text-accent-hi"> Our compliance page</a>
+          sets out what the rules require of you as an operator, and where we stand.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  {/* ---------- Roadmap ---------- */}
+  <Section tone="surface">
+    <h2 class="text-2xl font-bold sm:text-3xl">What we are building next</h2>
+    <p class="measure mt-4 text-ink-2">
+      Two further platforms are in development. Neither is for sale, neither has published
+      specifications, and neither is presented here as though it were finished.
+    </p>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {roadmap.map((r) => (
+        <div class="rounded-xl border border-line bg-canvas p-6 md:p-8">
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="font-display text-xl font-semibold text-ink-hi">{r.name}</h3>
+            <StatusTag status="in-development" />
+          </div>
+          <p class="label-mono mt-2">{r.role}</p>
+          <p class="mt-4 text-ink-2">{r.body}</p>
+        </div>
+      ))}
+    </div>
+    <a href="/platforms" class="mt-8 inline-block font-semibold text-accent hover:text-accent-hi">
+      See all platforms &rarr;
+    </a>
+  </Section>
+
+  <ContactCta />
+</Base>

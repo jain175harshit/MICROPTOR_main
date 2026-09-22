@@ -1,0 +1,107 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import ContactCta from '~/components/ui/ContactCta.astro';
+import { company } from '~/config/company';
+---
+
+<Base
+  title="About Microptor — Thermal UAS Engineering in Surat"
+  description="Microptor is an Indian thermal-imaging UAS company founded in 2024 in Surat, Gujarat. What we are building, the stage we are at, and how we engineer."
+  ogImage="/og/about.png"
+>
+  <PageHero
+    eyebrow="About"
+    title="An early-stage Indian thermal UAS company, and we will say so"
+    lede="Microptor builds thermal imaging aircraft for night and low-visibility observation. We are small, we are early, and we would rather be specific about our stage than vague about our scale."
+  >
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'About', href: '/about' }]} />
+  </PageHero>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <h2 class="text-2xl font-bold sm:text-3xl">Where we are today</h2>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          Microptor was founded in {company.foundingYear} and works out of
+          {' '}{company.location.locality}, {company.location.region}. We have one platform,
+          HeatViper, and two more in development.
+        </p>
+        <p>
+          We have not shipped at volume. We do not have a list of customer logos, and you will not
+          find testimonials or award badges on this site, because there are none to show. An
+          early-stage company that says so reads better than one hoping nobody checks.
+        </p>
+        <p>
+          What we do have is an aircraft that flies, an engineering approach we can explain in
+          detail, and a willingness to tell you when our product is the wrong answer to your
+          problem.
+        </p>
+        <p class="text-sm text-ink-3">
+          TODO: CONFIRM &mdash; founder name, background and a short first-person paragraph. A
+          founder-led page with a real name reads considerably better than an anonymous one.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <h2 class="text-2xl font-bold sm:text-3xl">How we engineer</h2>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          <strong class="text-ink-hi">We integrate at component level.</strong> The airframes are
+          designed and assembled here rather than rebadged from a finished platform. That is slower,
+          and it means we can answer a question about what is inside one and change it when a
+          customer needs something different.
+        </p>
+        <p>
+          <strong class="text-ink-hi">We test before we publish.</strong> This site carries no range,
+          endurance or sensor figures, because we will not print a number we cannot show you the
+          measurement for. When a figure appears here it will come with how it was obtained.
+        </p>
+        <p>
+          <strong class="text-ink-hi">We separate shipped from planned.</strong> Hawkeye and SkyDrop
+          are labelled in development and carry no specifications. Buyers respect a stated roadmap;
+          they punish a gap they discover themselves.
+        </p>
+        <p>
+          <strong class="text-ink-hi">We build observation equipment.</strong> Our aircraft carry
+          sensors. Microptor holds no Arms Act or IDR Act industrial licence and builds only unarmed
+          observation and logistics equipment. An earlier version of this site used language that implied otherwise; that was
+          wrong and it has been removed.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <h2 class="text-2xl font-bold sm:text-3xl">Who we build for</h2>
+      <div class="measure space-y-5 text-ink-2">
+        <p>
+          Industrial and infrastructure operators first &mdash; solar farms, chemical and textile
+          plants, refineries, power utilities, ports, cold storage and warehousing, starting with the
+          Gujarat industrial belt where we are based and can reach a site the same day.
+        </p>
+        <p>
+          Then private security and facility-management firms running perimeters too long to light
+          and too large to patrol effectively, and fire and disaster-response services who need to
+          see through smoke.
+        </p>
+        <p>
+          Defence and paramilitary use is a direction we intend to move in, not a market we currently
+          serve. We have no defence customers. Stating that is more useful to you than implying
+          otherwise.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <ContactCta
+    title="Talk to us directly"
+    body="We are small enough that an enquiry reaches someone who actually builds the thing. Tell us what you are trying to see, and we will tell you whether we can help."
+  />
+</Base>

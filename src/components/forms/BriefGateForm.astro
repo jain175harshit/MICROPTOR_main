@@ -1,0 +1,62 @@
+---
+import { BRIEF_FORM } from '~/config/forms';
+import Field from './Field.astro';
+const f = BRIEF_FORM.fields;
+---
+
+{/*
+  The contact Google Form has four questions, so organisation and role have no
+  entry ID of their own - posting them under an invented ID would make Google
+  discard them silently. They are combined into the message field instead, which
+  changes field CONTENT, never field NAMES.
+  TODO: if a dedicated form is created, give it its own entry IDs in forms.ts.
+*/}
+<form
+  id="brief-form"
+  method="POST"
+  action={BRIEF_FORM.action}
+  data-google-form
+  data-redirect="/capability-brief/download"
+  data-message-field={f.message}
+  class="space-y-5"
+>
+  <input type="hidden" name="submit" value="Submit" />
+  <input type="hidden" name={f.subject} value="Capability brief request" />
+
+  <Field label="Your name" id="name" name={f.name} required placeholder="Jane Doe" />
+  <Field label="Work email" id="email" name={f.email} type="email" required placeholder="jane@company.com" />
+  <Field label="Organisation" id="organisation" required placeholder="Acme Solar Pvt Ltd" />
+  <Field label="Your role" id="role" required placeholder="Plant Safety Manager" />
+
+  {/* Populated from organisation + role on submit. */}
+  <input type="hidden" name={f.message} id="brief-message" value="" />
+
+  <p data-form-status role="alert" aria-live="polite" class="text-sm text-accent-hi"></p>
+
+  <button
+    type="submit"
+    class="w-full rounded-md bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hi disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+  >
+    Get the capability brief
+  </button>
+
+  <p class="text-sm text-ink-3">
+    We use this to send you the brief and to understand who is reading it. We do not sell or share it.
+  </p>
+</form>
+
+<script>
+  const form = document.getElementById('brief-form') as HTMLFormElement | null;
+  form?.addEventListener(
+    'submit',
+    () => {
+      const org = (document.getElementById('organisation') as HTMLInputElement | null)?.value ?? '';
+      const role = (document.getElementById('role') as HTMLInputElement | null)?.value ?? '';
+      const msg = document.getElementById('brief-message') as HTMLInputElement | null;
+      if (msg) msg.value = `Capability brief request\nOrganisation: ${org}\nRole: ${role}`;
+    },
+    true // capture, so this runs before the shared handler builds its FormData
+  );
+</script>
+
+<script src="~/scripts/google-form.ts"></script>

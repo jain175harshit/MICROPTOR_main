@@ -1,0 +1,56 @@
+---
+import { CONTACT_FORM, ENQUIRY_TYPES } from '~/config/forms';
+import Field from './Field.astro';
+
+interface Props { showEnquiryType?: boolean; defaultSubject?: string; submitLabel?: string; }
+const { showEnquiryType = true, defaultSubject = '', submitLabel = 'Send message' } = Astro.props;
+const f = CONTACT_FORM.fields;
+---
+
+<form
+  id="contact-form"
+  method="POST"
+  action={CONTACT_FORM.action}
+  data-google-form
+  data-redirect="/thanks"
+  data-subject-field={f.subject}
+  data-message-field={f.message}
+  class="space-y-5"
+>
+  {/* preserved verbatim from the pre-rebuild form */}
+  <input type="hidden" name="submit" value="Submit" />
+
+  {showEnquiryType && (
+    <Field
+      label="What is this about?"
+      id="enquiry-type"
+      as="select"
+      options={ENQUIRY_TYPES}
+      dataAttr="data-enquiry-type"
+      hint="This is added to the subject line so your enquiry reaches the right person."
+    />
+  )}
+
+  <Field label="Your name" id="name" name={f.name} required placeholder="Jane Doe" />
+  <Field label="Your email" id="email" name={f.email} type="email" required placeholder="jane@company.com" />
+  <Field label="Subject" id="subject" name={f.subject} placeholder="Thermal inspection at our plant" />
+  <Field
+    label="Your message"
+    id="message"
+    name={f.message}
+    as="textarea"
+    required
+    placeholder="Tell us about the site, the area you need covered, and when you would like a demonstration."
+  />
+
+  <p data-form-status role="alert" aria-live="polite" class="text-sm text-accent-hi"></p>
+
+  <button
+    type="submit"
+    class="w-full rounded-md bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hi disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+  >
+    {submitLabel}
+  </button>
+</form>
+
+<script src="~/scripts/google-form.ts"></script>

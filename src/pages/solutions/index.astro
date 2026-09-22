@@ -1,0 +1,36 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import ContactCta from '~/components/ui/ContactCta.astro';
+import { solutions } from '~/config/solutions';
+---
+
+<Base
+  title="Solutions — Where Thermal Aerial Observation Is Used"
+  description="Where thermal drone observation earns its place: industrial inspection, night perimeter security and emergency response — and what it does not do."
+  ogImage="/og/solutions.png"
+>
+  <PageHero
+    eyebrow="Solutions"
+    title="Three kinds of work where seeing heat beats seeing light"
+    lede="Each page below sets out the operational problem, what a single sortie looks like, what you get afterwards, and where the approach stops being useful."
+  >
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'Solutions', href: '/solutions' }]} />
+  </PageHero>
+
+  <Section>
+    <div class="grid gap-6 md:grid-cols-3">
+      {solutions.map((s) => (
+        <a href={`/solutions/${s.slug}`} class="group flex flex-col rounded-xl border border-line bg-surface p-6 transition-colors hover:border-accent md:p-8">
+          <h2 class="font-display text-xl font-semibold text-ink-hi">{s.nav}</h2>
+          <p class="mt-3 flex-1 text-ink-2">{s.lede}</p>
+          <span class="mt-6 text-sm font-semibold text-accent">Read more &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <ContactCta />
+</Base>

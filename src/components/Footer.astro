@@ -1,0 +1,59 @@
+---
+import { company, mailto, tel } from '~/config/company';
+import { footerNav } from '~/config/nav';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line bg-surface">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
+      <div class="lg:col-span-2">
+        <span class="font-display text-lg font-bold tracking-[0.14em] text-ink-hi">MICROPTOR</span>
+        <p class="measure mt-3 text-sm text-ink-3">
+          Thermal imaging drones for night and low-visibility aerial observation. Designed and
+          assembled in {company.location.locality}, {company.location.region}.
+        </p>
+        <address class="mt-5 space-y-1.5 text-sm not-italic">
+          <div>
+            <a href={mailto()} class="text-ink-2 transition-colors hover:text-accent">
+              {company.email.general}
+            </a>
+          </div>
+          <div>
+            <a href={tel(company.phone.primary)} class="text-ink-2 transition-colors hover:text-accent">
+              {company.phone.primary.display}
+            </a>
+          </div>
+          <div>
+            <a href={tel(company.phone.secondary)} class="text-ink-2 transition-colors hover:text-accent">
+              {company.phone.secondary.display}
+            </a>
+          </div>
+          <div class="text-ink-3">
+            {company.location.locality}, {company.location.region}, India
+          </div>
+        </address>
+      </div>
+
+      {footerNav.map((group) => (
+        <nav aria-label={group.title}>
+          <h2 class="label-mono mb-3">{group.title}</h2>
+          <ul class="space-y-2">
+            {group.items.map((item) => (
+              <li>
+                <a href={item.href} class="text-sm text-ink-2 transition-colors hover:text-accent">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} {company.name}. All rights reserved.</p>
+      <p>Founded {company.foundingYear} &middot; {company.location.locality}, {company.location.region}</p>
+    </div>
+  </div>
+</footer>

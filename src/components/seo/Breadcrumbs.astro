@@ -1,0 +1,34 @@
+---
+import { site } from '~/config/company';
+import JsonLd from './JsonLd.astro';
+
+interface Crumb { label: string; href: string; }
+interface Props { trail: Crumb[]; }
+const { trail } = Astro.props;
+
+const items = [{ label: 'Home', href: '/' }, ...trail];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href, site.url).href,
+  })),
+};
+---
+<nav aria-label="Breadcrumb" class="mb-8">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-3">
+    {items.map((c, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true" class="text-line-strong">/</span>}
+        {i === items.length - 1
+          ? <span aria-current="page" class="text-ink-2">{c.label}</span>
+          : <a href={c.href} class="hover:text-ink transition-colors">{c.label}</a>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<JsonLd schema={schema} />

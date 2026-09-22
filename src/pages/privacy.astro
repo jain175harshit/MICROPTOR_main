@@ -1,0 +1,107 @@
+---
+import Base from '~/layouts/Base.astro';
+import Breadcrumbs from '~/components/seo/Breadcrumbs.astro';
+import PageHero from '~/components/ui/PageHero.astro';
+import Section from '~/components/ui/Section.astro';
+import { company, mailto, analytics } from '~/config/company';
+
+/* TODO: CONFIRM - have this reviewed against the Digital Personal Data Protection
+   Act, 2023 before launch, and set a real effective date. GA4 sets cookies, so the
+   consent question needs a decision rather than an assumption. */
+const effective = 'TODO: CONFIRM date';
+---
+
+<Base
+  title="Privacy Policy"
+  description="How Microptor collects, uses and protects personal data submitted through this website."
+  ogImage="/og/privacy.png"
+>
+  <PageHero eyebrow="Legal" title="Privacy policy">
+    <Breadcrumbs slot="breadcrumbs" trail={[{ label: 'Privacy', href: '/privacy' }]} />
+  </PageHero>
+
+  <Section>
+    <div class="prose">
+      <p>
+        This policy explains what this website collects, why, and what happens to it. It is written
+        to be read rather than to be impenetrable.
+      </p>
+
+      <h2>What we collect</h2>
+      <p>
+        <strong>What you send us.</strong> When you use the contact, application or capability-brief
+        form, we receive what you typed into it: your name, email address, and the content of your
+        message, plus a phone number, position and link if you are applying for a role.
+      </p>
+      <p>
+        <strong>How you arrived.</strong> If you reach the site from a campaign link, the site stores
+        the campaign parameters from the URL in your browser's session storage and includes them with
+        a form submission, so we know which outreach produced an enquiry. This is cleared when you
+        close the tab.
+      </p>
+      <p>
+        <strong>Usage analytics.</strong> We use Google Analytics 4 (property {analytics.ga4}) to
+        understand which pages are read. It sets cookies and collects usage data including a
+        truncated IP address.
+      </p>
+      <p>We do not collect financial information, and this site takes no payments.</p>
+
+      <h2>Where it goes</h2>
+      <p>
+        Form submissions are processed through <strong>Google Forms</strong> and stored in Google
+        Workspace. That means the data you submit is held on Google's infrastructure and subject to
+        Google's terms, in addition to this policy. Analytics data is processed by Google.
+      </p>
+      <p>
+        Our site is served as static files by our hosting provider, which keeps standard server logs.
+      </p>
+      <p>We do not sell your data, and we do not share it for anyone else's marketing.</p>
+
+      <h2>Why we hold it</h2>
+      <p>
+        To reply to your enquiry, to assess your job application, and to understand which pages and
+        campaigns are useful. We do not run automated decision-making of any kind.
+      </p>
+
+      <h2>How long we keep it</h2>
+      <p>
+        Enquiries are kept while there is an active conversation and for a reasonable period
+        afterwards. Applications are kept for the duration of the hiring process unless you ask us to
+        keep them on file. Ask us to delete your data and we will.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can ask what we hold about you, ask for it to be corrected, ask for it to be deleted, or
+        withdraw consent. Write to
+        <a href={mailto()}>{company.email.general}</a> and we will act on it.
+      </p>
+      <p>
+        You can opt out of Google Analytics using Google's browser add-on, or by blocking analytics
+        cookies in your browser.
+      </p>
+
+      <h2>Imagery captured during operations</h2>
+      <p>
+        Where we fly a survey for a customer, imagery from that flight belongs to the customer and is
+        handed over to them. Any working copy we hold is deleted on a schedule agreed in the
+        contract. Thermal imagery of people raises questions worth considering before a flight rather
+        than after — we will raise them with you.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        The site is served over HTTPS. We limit access to submitted data to the people who need it.
+        No system is perfectly secure, and we would rather say that than claim otherwise.
+      </p>
+
+      <h2>Changes and contact</h2>
+      <p>
+        If this policy changes materially we will update this page and its effective date. Questions
+        go to <a href={mailto()}>{company.email.general}</a>.
+      </p>
+      <hr />
+      <p><em>Effective: {effective}</em></p>
+    </div>
+  </Section>
+</Base>

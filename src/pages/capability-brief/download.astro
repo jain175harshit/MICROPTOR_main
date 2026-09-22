@@ -1,0 +1,48 @@
+---
+import Base from '~/layouts/Base.astro';
+import { BRIEF_AVAILABLE, BRIEF_PATH } from '~/config/forms';
+import { company, mailto } from '~/config/company';
+---
+
+<Base title="Your Capability Brief" description="Download the Microptor capability brief." noindex>
+  <div class="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 md:py-32">
+    {BRIEF_AVAILABLE ? (
+      <>
+        <h1 class="text-3xl font-bold sm:text-4xl">Here is the brief</h1>
+        <p class="mx-auto mt-5 max-w-xl text-lg text-ink-2">
+          Thanks. The download should start when you select the link below.
+        </p>
+        <a
+          href={BRIEF_PATH}
+          download
+          class="mt-10 inline-block rounded-md bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hi"
+        >
+          Download the capability brief (PDF)
+        </a>
+      </>
+    ) : (
+      <>
+        <h1 class="text-3xl font-bold sm:text-4xl">Thanks &mdash; we will send it over</h1>
+        <p class="mx-auto mt-5 max-w-xl text-lg text-ink-2">
+          We have your request. The brief is being finalised and we will email it to you within
+          {' '}{company.responseTimeDays} working days, along with anything specific to the site you
+          described.
+        </p>
+        <p class="mx-auto mt-4 max-w-xl text-ink-3">
+          Rather not wait? Write to
+          {' '}<a href={mailto()} class="text-accent underline underline-offset-4 hover:text-accent-hi">{company.email.general}</a>
+          {' '}and we will reply directly.
+        </p>
+      </>
+    )}
+
+    <div class="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="/heatviper" class="rounded-md border border-line-strong px-6 py-3 font-semibold text-ink-hi transition-colors hover:border-accent">
+        Read about HeatViper
+      </a>
+      <a href="/compliance" class="rounded-md border border-line-strong px-6 py-3 font-semibold text-ink-hi transition-colors hover:border-accent">
+        Read the compliance guide
+      </a>
+    </div>
+  </div>
+</Base>

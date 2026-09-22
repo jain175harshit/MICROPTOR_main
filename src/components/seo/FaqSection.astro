@@ -1,0 +1,28 @@
+---
+import JsonLd from './JsonLd.astro';
+interface Q { q: string; a: string; }
+interface Props { items: Q[]; title?: string; }
+const { items, title = 'Common questions' } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: i.q,
+    acceptedAnswer: { '@type': 'Answer', text: i.a },
+  })),
+};
+---
+<div>
+  <h2 class="text-2xl font-bold sm:text-3xl">{title}</h2>
+  <dl class="mt-8 divide-y divide-line border-y border-line">
+    {items.map((i) => (
+      <div class="py-6">
+        <dt class="font-display text-lg font-semibold text-ink-hi">{i.q}</dt>
+        <dd class="measure mt-2 text-ink-2">{i.a}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+<JsonLd schema={schema} />
