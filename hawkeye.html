@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="Hawkeye autonomous security drone by MICROPTOR. Features automatic launch & recovery, real-time monitoring, intelligent tracking, and deterrent capabilities. Perfect for 24/7 perimeter security and rapid incident response."/>
-<meta name="keywords" content="Hawkeye drone, autonomous security drone, perimeter security drone, surveillance drone, automatic launch drone, security response drone, defense drone"/>
+<meta name="description" content="Hawkeye autonomous security drone by MICROPTOR. Automatic launch and recovery, real-time monitoring and intelligent tracking for 24/7 perimeter security. Currently in development."/>
+<meta name="keywords" content="Hawkeye drone, autonomous security drone, perimeter security drone, surveillance drone, automatic launch drone, security response drone, defence drone"/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://www.microptor.com/hawkeye.html"/>
 
@@ -12,7 +12,7 @@
 <meta property="og:type" content="product"/>
 <meta property="og:url" content="https://www.microptor.com/hawkeye.html"/>
 <meta property="og:title" content="Hawkeye - Autonomous Security & Response Drone | MICROPTOR"/>
-<meta property="og:description" content="Hawkeye autonomous security drone with automatic launch, real-time monitoring, intelligent tracking, and deterrent capabilities for 24/7 perimeter security."/>
+<meta property="og:description" content="Hawkeye autonomous security drone with automatic launch, real-time monitoring and intelligent tracking. Currently in development."/>
 <meta property="og:image" content="https://www.microptor.com/microptor-logo.png"/>
 
 <!-- Twitter -->
@@ -86,7 +86,7 @@
 		<header class="flex items-center justify-between whitespace-nowrap px-6 py-4 border-b border-gray-800 bg-[var(--secondary-color)] relative z-50">
 			<div class="flex items-center gap-3 text-white">
 				<a href="index.html" class="flex items-center gap-3">
-					<img src="M-logo.png" alt="MICROPTOR - Defense Drone Technology Company Logo" class="h-7 w-7 object-contain"/>
+					<img src="M-logo.png" alt="MICROPTOR - Defence Drone Technology Company Logo" class="h-7 w-7 object-contain"/>
 					<h2 class="text-white text-lg font-bold tracking-wider">MICROPTOR</h2>
 				</a>
 			</div>
@@ -140,7 +140,7 @@
 					<div class="flex flex-col gap-4">
 						<h1 class="text-white text-4xl md:text-5xl font-bold leading-tight tracking-tight">Hawkeye</h1>
 						<p class="text-red-500 text-lg font-semibold">Autonomous Security &amp; Response Drone</p>
-						<p class="text-gray-400 text-base leading-relaxed">The Hawkeye drone is an autonomous security and response system designed to provide comprehensive aerial surveillance and rapid response capabilities. It features automatic launch and recovery, real-time monitoring, intelligent tracking, and deterrent capabilities, making it an ideal solution for enhancing security in various environments.</p>
+						<p class="text-gray-400 text-base leading-relaxed">The Hawkeye drone is an autonomous security and response system designed to provide comprehensive aerial surveillance and rapid response capabilities. It features automatic launch and recovery, real-time monitoring and intelligent tracking, and raises an alert to the operator when unauthorised activity is detected. Hawkeye is currently in development.</p>
 						<div class="flex flex-wrap gap-4 mt-6">
 							<a class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-8 bg-red-600 text-white text-base font-bold leading-normal tracking-wide hover:bg-red-700 transition-colors" href="contactus.html">
 								<span class="truncate">Request a Demo</span>
@@ -243,13 +243,13 @@
 								<g id="intruder" transform="translate(720, 300)" opacity="0">
 									<circle r="12" fill="#ef4444"/>
 									<circle r="6" fill="#fbbf24"/>
-									<text y="30" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="bold">INTRUDER</text>
+									<text y="30" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="bold">UNAUTHORISED</text>
 								</g>
 
 								<g id="target-person" transform="translate(400, 350)" opacity="0">
 									<circle r="10" fill="#3b82f6"/>
 									<circle r="5" fill="#60a5fa"/>
-									<text y="25" text-anchor="middle" fill="#3b82f6" font-size="10">TARGET</text>
+									<text y="25" text-anchor="middle" fill="#3b82f6" font-size="10">SUBJECT</text>
 								</g>
 
 								<g id="emergency-location" transform="translate(550, 380)" opacity="0">
@@ -428,8 +428,8 @@
 						<div class="text-red-500 flex items-center justify-center rounded-full bg-gray-700 size-16 mb-4">
 							<span class="material-symbols-outlined" style="font-size: 32px;">shield</span>
 						</div>
-						<h3 class="text-white text-xl font-bold mb-2">Deterrent</h3>
-						<p class="text-gray-400 text-sm leading-relaxed">Integrated deterrent systems to discourage unauthorized activities.</p>
+						<h3 class="text-white text-xl font-bold mb-2">Alerting</h3>
+						<p class="text-gray-400 text-sm leading-relaxed">Raises an alert to the operator and on-site security team when unauthorised activity is detected.</p>
 					</div>
 					<div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center text-center">
 						<div class="text-red-500 flex items-center justify-center rounded-full bg-gray-700 size-16 mb-4">
@@ -495,7 +495,7 @@
 			<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
 				<div class="flex flex-col items-center space-y-6">
 								<div class="flex items-center gap-3 text-white">
-									<img src="M-logo.png" alt="MICROPTOR - Defense Drone Technology Company Logo" class="h-7 w-7 object-contain"/>
+									<img src="M-logo.png" alt="MICROPTOR - Defence Drone Technology Company Logo" class="h-7 w-7 object-contain"/>
 					<h2 class="text-white text-lg font-bold tracking-wider">MICROPTOR</h2>
 								</div>
 					<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
@@ -540,13 +540,13 @@ const scenarios = {
 					document.getElementById('current-action').textContent = 'En Route';
 					document.getElementById('action-description').textContent = 'ETA: 28 seconds to target';
 				}},
-			{ title: 'Target Acquired', desc: 'AI identifying and classifying intruder', icon: '🎯', duration: 2500,
+			{ title: 'Subject Identified', desc: 'System classifying the detected subject', icon: '🔍', duration: 2500,
 				action: (svg) => {
 					svg.querySelector('#drone').setAttribute('transform', 'translate(650, 300)');
 					document.getElementById('feed-content').textContent = '👤 Human Detected';
-					document.getElementById('current-action').textContent = 'Target Acquired';
+					document.getElementById('current-action').textContent = 'Subject Identified';
 					document.getElementById('action-description').textContent = 'Classification: Unauthorized Person';
-					document.getElementById('alert-text').textContent = '🎯 TARGET LOCKED';
+					document.getElementById('alert-text').textContent = 'SUBJECT IDENTIFIED';
 				}},
 			{ title: 'Tracking Active', desc: 'Real-time tracking, security notified', icon: '📱', duration: 2500,
 				action: (svg) => {
@@ -556,14 +556,14 @@ const scenarios = {
 					document.getElementById('action-description').textContent = 'Security team dispatched to location';
 					document.getElementById('status-label').textContent = 'Tracking in Progress';
 				}},
-			{ title: 'Deterrent Active', desc: 'Spotlight and audio warnings deployed', icon: '🔦', duration: 2500,
+			{ title: 'Alert Raised', desc: 'Operator and on-site security team notified', icon: '🔔', duration: 2500,
 				action: (svg) => {
 					svg.querySelector('#spotlight').style.opacity = '1';
-					document.getElementById('current-action').textContent = 'Deterrent Active';
+					document.getElementById('current-action').textContent = 'Alert Raised';
 					document.getElementById('action-description').textContent = 'Spotlight ON | Audio Warning Playing';
-					document.getElementById('alert-text').textContent = '🔦 DETERRENT DEPLOYED';
+					document.getElementById('alert-text').textContent = 'SECURITY TEAM NOTIFIED';
 					document.getElementById('status-indicator').className = 'w-3 h-3 rounded-full bg-yellow-500';
-					document.getElementById('status-label').textContent = 'Deterrent Mode';
+					document.getElementById('status-label').textContent = 'Alert Mode';
 				}}
 		]
 	},
@@ -627,7 +627,7 @@ const scenarios = {
 				action: (svg) => {
 					svg.querySelector('#target-person').style.opacity = '1';
 					document.getElementById('status-indicator').className = 'w-3 h-3 rounded-full bg-blue-500';
-					document.getElementById('status-label').textContent = 'Target Acquired';
+					document.getElementById('status-label').textContent = 'Subject Identified';
 					document.getElementById('live-feed-overlay').classList.remove('hidden');
 					document.getElementById('current-action').textContent = 'Target Designated';
 					document.getElementById('action-description').textContent = 'Subject marked for surveillance';
@@ -966,7 +966,7 @@ renderSteps();
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Hawkeye Autonomous Security Drone",
-  "description": "Autonomous security and response drone with automatic launch and recovery, real-time monitoring, intelligent tracking, and deterrent capabilities. Perfect for 24/7 perimeter security and rapid incident response.",
+  "description": "Autonomous security and response drone with automatic launch and recovery, real-time monitoring and intelligent tracking. Currently in development.",
   "brand": {
     "@type": "Brand",
     "name": "MICROPTOR"
@@ -974,17 +974,6 @@ renderSteps();
   "manufacturer": {
     "@type": "Organization",
     "name": "MICROPTOR"
-  },
-  "offers": {
-    "@type": "Offer",
-    "availability": "https://schema.org/InStock",
-    "priceCurrency": "USD",
-    "url": "https://www.microptor.com/hawkeye.html"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "reviewCount": "15"
   },
   "additionalProperty": [
     {
